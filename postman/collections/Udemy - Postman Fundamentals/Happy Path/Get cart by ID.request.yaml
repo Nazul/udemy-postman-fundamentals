@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/carts/:cartId"
+method: GET
+pathVariables:
+  cartId: "{{CART_ID}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 5000

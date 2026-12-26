@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/products?category=invalid-category"
+method: GET
+queryParams:
+  - key: category
+    value: invalid-category
+  - key: available
+    value: "true"
+    disabled: true
+  - key: results
+    value: "5"
+    disabled: true
+  - key: something
+    value: else
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Error message", () => {
+          const response = pm.response.json();
+
+          pm.expect(response.error).to.have.string("Invalid value for query parameter 'category'.");
+      });
+    language: text/javascript
+order: 1000

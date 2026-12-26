@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/carts"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(201);
+      });
+
+
+      pm.test("Get a cart ID", function () {
+          const response = pm.response.json();
+
+          pm.expect(response).haveOwnProperty('cartId');
+          pm.collectionVariables.set("CART_ID", response.cartId);
+      });
+    language: text/javascript
+order: 4000

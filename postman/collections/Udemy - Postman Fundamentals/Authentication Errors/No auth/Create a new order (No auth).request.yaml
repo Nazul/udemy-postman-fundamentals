@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/orders"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"cartId\": \"{{CART_ID}}\",\r
+
+    \    \"customerName\": \"{{$randomFullName}}\"\r
+
+    }"
+auth:
+  type: noauth
+order: 1000

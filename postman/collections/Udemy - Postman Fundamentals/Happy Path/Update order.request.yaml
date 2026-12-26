@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/orders/:orderId"
+method: PATCH
+pathVariables:
+  orderId: "{{ORDER_ID}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"customerName\": \"{{$randomFullName}}\",\r
+
+    \    \"comment\": \"{{$randomCatchPhrase}}\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{ACCESS_TOKEN}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(204);
+      });
+    language: text/javascript
+order: 15000

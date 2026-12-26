@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/carts/:cartId/items"
+method: POST
+pathVariables:
+  cartId: "{{CART_ID}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"productId\": {{PRODUCT_ID}}\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Get the item ID", function () {
+          const response = pm.response.json();
+
+          pm.expect(response).haveOwnProperty('itemId');
+          pm.collectionVariables.set("ITEM_ID", response.itemId);
+      });
+    language: text/javascript
+order: 7000

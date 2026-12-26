@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api-clients"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"clientName\": \"{{$randomCatchPhraseDescriptor}}\",\r
+
+    \    \"clientEmail\": \"{{$randomEmail}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |
+      const body = pm.response.json();
+
+      pm.collectionVariables.set("ACCESS_TOKEN", body.accessToken);
+
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 11000

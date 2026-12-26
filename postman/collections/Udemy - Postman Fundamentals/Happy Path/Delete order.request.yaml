@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/orders/:orderId"
+method: DELETE
+pathVariables:
+  orderId: "{{ORDER_ID}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{ACCESS_TOKEN}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(204);
+      });
+    language: text/javascript
+order: 16000

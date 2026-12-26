@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/products/:productid?product-label=true"
+method: GET
+queryParams:
+  product-label: "true"
+pathVariables:
+  productid: "{{PRODUCT_ID}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Product name matches", () => {
+          const response = pm.response.json();
+
+          pm.expect(response.name).to.eql('Don Francisco Colombia Supremo Medium Roast');
+      });
+
+      pm.test("Product is in stock", () => {
+          const response = pm.response.json();
+
+          pm.expect(response.inStock).to.be.true;
+      });
+    language: text/javascript
+order: 3000

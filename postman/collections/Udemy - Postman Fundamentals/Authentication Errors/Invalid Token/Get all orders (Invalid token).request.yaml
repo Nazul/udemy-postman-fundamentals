@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/orders"
+method: GET
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: invalid_token
+order: 2000

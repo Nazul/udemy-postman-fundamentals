@@ -1,0 +1,11 @@
+$kind: collection
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test("Error message", () => {
+          const response = pm.response.json();
+
+          pm.expect(response.error).to.eql('Missing Authorization header.');
+      });
+    language: text/javascript
+order: 1000

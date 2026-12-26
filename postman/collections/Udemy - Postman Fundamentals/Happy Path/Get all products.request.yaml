@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/products?category=coffee&available=true&results=5"
+method: GET
+queryParams:
+  - key: category
+    value: coffee
+  - key: available
+    value: "true"
+  - key: results
+    value: "5"
+  - key: something
+    value: else
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(200);
+      });
+
+      const items = pm.response.json();
+      const product = items.find(item => item.inStock === true);
+
+      pm.test("At least one item is in stock", function () {
+          pm.expect(product, "no element has inStock === true").to.exist;
+      });
+
+      if (product) {
+          pm.collectionVariables.set("PRODUCT_ID", product.id);
+      } else {
+          pm.collectionVariables.set("PRODUCT_ID", null); // avoid reusing a stale ID from an earlier run
+      }
+    language: text/javascript
+order: 2000

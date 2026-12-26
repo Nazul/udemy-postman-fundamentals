@@ -1,0 +1,26 @@
+$kind: http-request
+name: Get all products (Results > maximum)
+url: "{{baseUrl}}/products?results=21"
+method: GET
+queryParams:
+  - key: category
+    value: invalid-category
+    disabled: true
+  - key: available
+    value: "true"
+    disabled: true
+  - key: results
+    value: "21"
+  - key: something
+    value: else
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Error message", () => {
+          const response = pm.response.json();
+
+          pm.expect(response.error).to.have.string('Cannot be greater than');
+      });
+    language: text/javascript
+order: 2000

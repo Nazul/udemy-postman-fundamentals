@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/status"
+method: GET
+order: 1000

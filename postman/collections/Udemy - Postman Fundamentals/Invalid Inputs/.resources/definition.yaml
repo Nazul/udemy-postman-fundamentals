@@ -1,0 +1,9 @@
+$kind: collection
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 3000

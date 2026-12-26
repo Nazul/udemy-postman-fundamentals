@@ -1,0 +1,8 @@
+$kind: collection
+variables:
+  baseUrl: ""
+  ACCESS_TOKEN: ""
+  CART_ID: ""
+  ORDER_ID: ""
+  PRODUCT_ID: ""
+  ITEM_ID: ""

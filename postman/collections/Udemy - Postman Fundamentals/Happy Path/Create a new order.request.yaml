@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/orders"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"cartId\": \"{{CART_ID}}\",\r
+
+    \    \"customerName\": \"{{$randomFullName}}\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{ACCESS_TOKEN}}"
+scripts:
+  - type: afterResponse
+    code: |
+      const body = pm.response.json();
+
+      pm.collectionVariables.set("ORDER_ID", body.orderId);
+
+      pm.test(pm.info.requestName, function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 12000
